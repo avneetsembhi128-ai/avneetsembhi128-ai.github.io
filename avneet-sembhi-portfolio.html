@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avneet Sembhi — Workpaper Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F0E6;
+    --paper-line:#D9D6C4;
+    --ink:#1E2620;
+    --ink-soft:#5A6155;
+    --stamp-red:#9B3328;
+    --verified-teal:#2E6358;
+    --gold:#A9842D;
+    --card-bg:#F8F7F0;
+    --max-w:980px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 27px, var(--paper-line) 27px 28px),
+      linear-gradient(to right, transparent 0 58px, rgba(155,51,40,0.28) 58px 59px, transparent 59px 100%);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:var(--max-w); margin:0 auto; padding:0 28px; }
+
+  a{ color:var(--verified-teal); text-decoration:none; border-bottom:1px solid currentColor; }
+  a:hover{ color:var(--stamp-red); }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--stamp-red); outline-offset:3px; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  h1,h2,h3{ font-family:'Spectral', serif; margin:0; font-weight:600; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,240,230,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav-inner{
+    max-width:var(--max-w); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    overflow-x:auto;
+  }
+  .nav-mark{ font-family:'Special Elite', monospace; font-size:0.85rem; color:var(--stamp-red); white-space:nowrap; }
+  .nav-links{ display:flex; gap:22px; list-style:none; margin:0; padding:0; white-space:nowrap; }
+  .nav-links a{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.05em; text-transform:uppercase; border-bottom:none; color:var(--ink-soft); }
+  .nav-links a:hover{ color:var(--stamp-red); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:72px 0 56px; position:relative; }
+  .hero-top{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:36px; }
+  .hero h1{ font-size:clamp(2.4rem, 6vw, 4rem); letter-spacing:0.01em; line-height:1.05; }
+  .hero .subtitle{ font-style:italic; font-family:'Spectral', serif; color:var(--ink-soft); font-size:1.15rem; margin-top:10px; }
+  .hero-grid{ display:grid; grid-template-columns:1.4fr 0.6fr; gap:40px; align-items:start; margin-top:34px; }
+  .thesis{ font-size:1.05rem; max-width:46ch; }
+  .contact-row{ margin-top:22px; display:flex; gap:18px; flex-wrap:wrap; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; }
+
+  .stamp{
+    width:168px; height:168px; border-radius:50%;
+    border:3px double var(--stamp-red);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--stamp-red);
+    font-family:'Special Elite', monospace;
+    transform:rotate(-9deg) scale(1);
+    mix-blend-mode:multiply;
+    margin-left:auto;
+    padding:10px;
+  }
+  .stamp .big{ font-size:1.05rem; letter-spacing:0.06em; line-height:1.15; }
+  .stamp .small{ font-size:0.58rem; letter-spacing:0.05em; margin-top:6px; line-height:1.3; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .stamp{ animation:stamp-down 0.55s cubic-bezier(.2,1.4,.4,1) 0.15s both; }
+    @keyframes stamp-down{
+      0%{ opacity:0; transform:rotate(-28deg) scale(1.7); }
+      70%{ opacity:1; transform:rotate(-6deg) scale(0.96); }
+      100%{ opacity:0.92; transform:rotate(-9deg) scale(1); }
+    }
+  }
+
+  @media (max-width:700px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .stamp{ margin:8px auto 0; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:48px 0; border-top:1px solid var(--paper-line); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:30px; flex-wrap:wrap; }
+  .section-head h2{ font-size:1.6rem; }
+  .section-head .ref{ font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--stamp-red); }
+
+  /* ---------- CONTROLS (skills) ---------- */
+  .controls{ display:grid; gap:18px; }
+  .control-row{ display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:start; padding:12px 0; border-bottom:1px dashed var(--paper-line); }
+  .control-row:last-child{ border-bottom:none; }
+  .control-label{ font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--ink-soft); display:flex; gap:8px; align-items:baseline; }
+  .control-label .check{ color:var(--verified-teal); font-weight:700; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    background:var(--card-bg); border:1px solid var(--paper-line);
+    padding:4px 10px; border-radius:3px; color:var(--ink);
+  }
+  @media (max-width:600px){ .control-row{ grid-template-columns:1fr; } }
+
+  /* ---------- WORKPAPERS (featured) ---------- */
+  .wp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:760px){ .wp-grid{ grid-template-columns:1fr; } }
+
+  .wp-card{
+    background:var(--card-bg); border:1px solid var(--paper-line);
+    padding:22px; position:relative; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .wp-card:hover{ transform:translateY(-3px); box-shadow:0 8px 18px rgba(30,38,32,0.08); }
+  .wp-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .wp-ref{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-soft); }
+  .wp-status{
+    font-family:'Special Elite', monospace; font-size:0.65rem; letter-spacing:0.05em;
+    padding:3px 9px; border-radius:2px; white-space:nowrap; border:1.5px solid currentColor;
+  }
+  .status-verified{ color:var(--verified-teal); }
+  .status-progress{ color:var(--gold); }
+  .wp-card h3{ font-size:1.18rem; margin-top:10px; line-height:1.3; }
+  .wp-scope{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-soft); margin-top:4px; }
+  .wp-desc{ margin-top:12px; font-size:0.94rem; }
+  .wp-foot{ margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .wp-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .wp-tags .tag{ font-size:0.7rem; padding:3px 8px; }
+  .wp-link{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; white-space:nowrap; }
+  .wp-link.disabled{ color:var(--ink-soft); border-bottom:1px dashed var(--ink-soft); cursor:default; }
+  .wp-link.disabled:hover{ color:var(--ink-soft); }
+
+  /* ---------- SUPPORTING LEDGER TABLE ---------- */
+  .ledger-table{ width:100%; border-collapse:collapse; font-size:0.88rem; }
+  .ledger-table th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);
+    border-bottom:1px solid var(--ink-soft); padding:8px 10px;
+  }
+  .ledger-table td{ padding:12px 10px; border-bottom:1px dashed var(--paper-line); vertical-align:top; }
+  .ledger-table tr:hover td{ background:rgba(155,51,40,0.04); }
+  .ledger-table .ref-cell{ font-family:'IBM Plex Mono', monospace; color:var(--ink-soft); white-space:nowrap; }
+  .ledger-table .link-cell{ white-space:nowrap; font-family:'IBM Plex Mono', monospace; font-size:0.82rem; }
+  @media (max-width:700px){
+    .ledger-table thead{ display:none; }
+    .ledger-table tr{ display:block; padding:14px 0; border-bottom:1px dashed var(--paper-line); }
+    .ledger-table td{ display:block; border-bottom:none; padding:3px 0; }
+    .ledger-table .ref-cell::before{ content:"REF "; }
+  }
+
+  /* ---------- LEDGER (education + experience) ---------- */
+  .ledger-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:760px){ .ledger-grid{ grid-template-columns:1fr; } }
+  .ledger-block{ background:var(--card-bg); border:1px solid var(--paper-line); padding:22px; }
+  .ledger-block .eyebrow{ margin-bottom:8px; }
+  .ledger-block h3{ font-size:1.1rem; }
+  .ledger-block .meta{ font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--ink-soft); margin-top:4px; }
+  .badge-row{ margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; }
+  .badge{
+    font-family:'Special Elite', monospace; font-size:0.68rem; letter-spacing:0.04em;
+    color:var(--gold); border:1.5px solid var(--gold); padding:3px 9px; border-radius:2px;
+  }
+  .ledger-block p{ margin-top:14px; font-size:0.92rem; }
+
+  /* ---------- SIGN-OFF ---------- */
+  .signoff{ text-align:center; padding:64px 0 80px; }
+  .signoff h2{ font-size:1.9rem; }
+  .signoff p{ max-width:50ch; margin:14px auto 0; color:var(--ink-soft); }
+  .signoff-actions{ display:flex; gap:16px; justify-content:center; margin-top:28px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem;
+    border:1.5px solid var(--ink); padding:11px 22px; border-bottom:1.5px solid var(--ink);
+    color:var(--ink); transition:background .15s ease, color .15s ease;
+  }
+  .btn:hover{ background:var(--ink); color:var(--paper); }
+  .btn.primary{ border-color:var(--stamp-red); color:var(--stamp-red); }
+  .btn.primary:hover{ background:var(--stamp-red); color:var(--paper); }
+  .signoff .closing-stamp{ margin:40px auto 0; font-family:'Special Elite', monospace; font-size:0.72rem; color:var(--ink-soft); letter-spacing:0.05em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-mark">WP&nbsp;&middot;&nbsp;AS / 2026</span>
+    <ul class="nav-links">
+      <li><a href="#controls">Controls</a></li>
+      <li><a href="#workpapers">Workpapers</a></li>
+      <li><a href="#ledger">Ledger</a></li>
+      <li><a href="#signoff">Sign-off</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-top">
+    <span class="eyebrow">Workpaper Index &nbsp;·&nbsp; Ref: AS-2026 &nbsp;·&nbsp; Prepared June 2026</span>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <h1>Avneet&nbsp;Sembhi</h1>
+      <p class="subtitle">Data Analytics &amp; Machine Learning — B.Sc. Honours, Simon Fraser University</p>
+      <p class="thesis">I turn messy, high-dimensional data into evidence-based decisions — tested against baselines, documented end to end, and reproducible by the next person who opens the file.</p>
+      <div class="contact-row">
+        <a href="mailto:aks63@sfu.ca">aks63@sfu.ca</a>
+        <a href="https://github.com/avneetsembhi128-ai" target="_blank" rel="noopener">github.com/avneetsembhi128-ai</a>
+      </div>
+    </div>
+    <div class="stamp">
+      <span class="big">VERIFIED</span>
+      <span class="small">CGPA 4.14 / 4.33<br>PRESIDENT'S HONOUR ROLL</span>
+    </div>
+  </div>
+</header>
+
+<section id="controls" class="wrap">
+  <div class="section-head">
+    <span class="ref">WP-INDEX&nbsp;A</span>
+    <h2>Inventory of Controls</h2>
+  </div>
+  <div class="controls">
+    <div class="control-row">
+      <span class="control-label"><span class="check">&#10003;</span>Languages</span>
+      <div class="tags">
+        <span class="tag">Python (NumPy, Pandas, Scikit-learn)</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">C++</span>
+      </div>
+    </div>
+    <div class="control-row">
+      <span class="control-label"><span class="check">&#10003;</span>Big Data</span>
+      <div class="tags"><span class="tag">PySpark</span><span class="tag">Hadoop</span></div>
+    </div>
+    <div class="control-row">
+      <span class="control-label"><span class="check">&#10003;</span>Visualization</span>
+      <div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span></div>
+    </div>
+    <div class="control-row">
+      <span class="control-label"><span class="check">&#10003;</span>Statistical &amp; ML Methods</span>
+      <div class="tags">
+        <span class="tag">Logistic Regression</span><span class="tag">Transfer Learning</span><span class="tag">SVM</span>
+        <span class="tag">Ridge / LASSO</span><span class="tag">PCA</span><span class="tag">Random Forest</span>
+        <span class="tag">k-Means</span><span class="tag">Naïve Bayes</span><span class="tag">Neural Networks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workpapers" class="wrap">
+  <div class="section-head">
+    <span class="ref">WP-1 &rarr; WP-4</span>
+    <h2>Featured Workpapers</h2>
+  </div>
+  <div class="wp-grid">
+
+    <article class="wp-card">
+      <div class="wp-head">
+        <span class="wp-ref">WP-1</span>
+        <span class="wp-status status-progress">IN PROGRESS</span>
+      </div>
+      <h3>RAG Pipeline for Adverse Drug Reaction Literature</h3>
+      <p class="wp-scope">Scope: Undergraduate Research Assistant — Ester Lab · May 2026–Present</p>
+      <p class="wp-desc">Collaborating with a research team to use LLMs for synthesizing published research on adverse drug reactions. Modernized and evaluated a state-of-the-art RAG pipeline by upgrading the underlying LLMs and API integrations, testing its potential for automating literature extraction against specific queries.</p>
+      <div class="wp-foot">
+        <div class="wp-tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">API Integration</span></div>
+        <span class="wp-link disabled">Lab codebase — private</span>
+      </div>
+    </article>
+
+    <article class="wp-card">
+      <div class="wp-head">
+        <span class="wp-ref">WP-2</span>
+        <span class="wp-status status-verified">VERIFIED · Published</span>
+      </div>
+      <h3>GG-Boost: Foundation Embeddings for Immunotherapy Response</h3>
+      <p class="wp-scope">Scope: Independent Bioinformatics Research, under Dr. Martin Ester · April 2026</p>
+      <p class="wp-desc">Built a pipeline integrating foundation-model embeddings with XGBoost to predict immunotherapy response from high-dimensional single-cell RNA-seq data. Benchmarked cross-cancer generalizability against published baselines using leave-one-out cross-validation and AUC, with a custom ETL pipeline transforming expression data into weighted embeddings. Findings written up as a research paper.</p>
+      <div class="wp-foot">
+        <div class="wp-tags"><span class="tag">XGBoost</span><span class="tag">scRNA-seq</span><span class="tag">Foundation Models</span></div>
+        <a class="wp-link" href="https://github.com/avneetsembhi128-ai/GG-Boost-Foundation-Model-Embeddings-for-Immunotherapy-Response-Prediction" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+    </article>
+
+    <article class="wp-card">
+      <div class="wp-head">
+        <span class="wp-ref">WP-3</span>
+        <span class="wp-status status-verified">VERIFIED · Grade A</span>
+      </div>
+      <h3>Churn Modeling for 50,000 Telecom Customers</h3>
+      <p class="wp-scope">Scope: Customer Segmentation &amp; Churn Modeling, SFU Customer Analytics · Oct–Nov 2025</p>
+      <p class="wp-desc">Led a team building predictive churn models, comparing random forest and logistic regression on AUC, business requirements, and interpretability. Engineered interaction features to flag high-risk segments and delivered stakeholder-facing, cost- and risk-assessed retention recommendations.</p>
+      <div class="wp-foot">
+        <div class="wp-tags"><span class="tag">R</span><span class="tag">Random Forest</span><span class="tag">Feature Engineering</span></div>
+        <span class="wp-link disabled">Coursework — repo not public</span>
+      </div>
+    </article>
+
+    <article class="wp-card">
+      <div class="wp-head">
+        <span class="wp-ref">WP-4</span>
+        <span class="wp-status status-verified">VERIFIED</span>
+      </div>
+      <h3>Sentiment Trends Across 6M+ Reddit Comments</h3>
+      <p class="wp-scope">Scope: Large Scale Sentiment Analysis Pipeline, CMPT 353 · Jul–Aug 2025</p>
+      <p class="wp-desc">Built a distributed ETL pipeline on SFU's Hadoop cluster with Apache Spark to test whether online discourse has grown more negative over time. Scored tone with NLTK's VADER, then applied Mann–Whitney U, Kruskal–Wallis, and Dunn's tests to ground the conclusions statistically.</p>
+      <div class="wp-foot">
+        <div class="wp-tags"><span class="tag">PySpark</span><span class="tag">Hadoop</span><span class="tag">Hypothesis Testing</span></div>
+        <a class="wp-link" href="https://github.com/avneetsembhi128-ai/Reddit-Sentiment-Analysis" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <span class="ref">WP-5 &rarr; WP-9</span>
+    <h2>Supporting Workpapers</h2>
+  </div>
+  <table class="ledger-table">
+    <thead>
+      <tr><th>Ref</th><th>Title</th><th>Scope</th><th>Tools</th><th>Link</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ref-cell">WP-5</td>
+        <td>Power BI Dashboard — Zara Revenue &amp; Product Trends</td>
+        <td>YWIB Analytics Workshop, SFU</td>
+        <td>Power BI</td>
+        <td class="link-cell">—</td>
+      </tr>
+      <tr>
+        <td class="ref-cell">WP-6</td>
+        <td>Trading System Database &amp; Web API</td>
+        <td>CMPT 354, SFU</td>
+        <td>PostgreSQL, Flask, SQLAlchemy</td>
+        <td class="link-cell"><a href="https://github.com/avneetsembhi128-ai/Trading-Database-Creation-and-Web-API" target="_blank" rel="noopener">GitHub &rarr;</a></td>
+      </tr>
+      <tr>
+        <td class="ref-cell">WP-7</td>
+        <td>Customer Behaviour Analysis in SQL</td>
+        <td>Database Systems, SFU</td>
+        <td>PostgreSQL, CTEs, Joins</td>
+        <td class="link-cell">—</td>
+      </tr>
+      <tr>
+        <td class="ref-cell">WP-8</td>
+        <td>Pizza Baking Optimization — Split-Plot Factorial Design</td>
+        <td>STAT 403, SFU</td>
+        <td>R, ANOVA, Tukey HSD</td>
+        <td class="link-cell">—</td>
+      </tr>
+      <tr>
+        <td class="ref-cell">WP-9</td>
+        <td>Exchange Participation Strategy</td>
+        <td>AIESEC Globalytics Hackathon</td>
+        <td>R, Exploratory Data Analysis</td>
+        <td class="link-cell">—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ledger" class="wrap">
+  <div class="section-head">
+    <span class="ref">WP-LEDGER</span>
+    <h2>Education &amp; Prior Engagements</h2>
+  </div>
+  <div class="ledger-grid">
+    <div class="ledger-block">
+      <span class="eyebrow">Credential</span>
+      <h3>Bachelor of Data Science, Honours</h3>
+      <p class="meta">Simon Fraser University · Expected Dec 2027</p>
+      <div class="badge-row">
+        <span class="badge">CGPA 4.14 / 4.33</span>
+        <span class="badge">President's Honour Roll</span>
+      </div>
+    </div>
+    <div class="ledger-block">
+      <span class="eyebrow">Prior Engagement</span>
+      <h3>Accounting Assistant</h3>
+      <p class="meta">Listel Hotel · April 2023 – April 2024</p>
+      <p>Processed 200+ invoices per month with zero-error precision, prepared monthly Excel expense reports, and coordinated with suppliers and department heads to resolve discrepancies — the same attention to detail now applied to datasets instead of ledgers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="signoff" class="signoff wrap">
+  <span class="eyebrow">Sign-off</span>
+  <h2>Open to co-op &amp; internship roles in data analytics, audit analytics, and applied ML.</h2>
+  <p>If a workpaper above raised a question, the fastest way to get an answer is to ask me directly.</p>
+  <div class="signoff-actions">
+    <a class="btn primary" href="mailto:aks63@sfu.ca">Email — aks63@sfu.ca</a>
+    <a class="btn" href="https://github.com/avneetsembhi128-ai" target="_blank" rel="noopener">View GitHub</a>
+  </div>
+  <p class="closing-stamp">— prepared by A. Sembhi, June 2026, for review —</p>
+</section>
+
+</body>
+</html>
